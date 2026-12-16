@@ -1191,14 +1191,15 @@ form.addEventListener("submit", async (e) => {
 });
 
 
-        if(!response.ok){
+        console.log("FETCH TERMINADO", response.status);
 
-            throw new Error("Error en envío");
+if(!response.ok){
+    throw new Error("Error en envío");
+}
 
-        }
+console.log("ANTES DE systemTransition");
 
-
-        systemTransition("response.html");
+systemTransition("response.html");
 
 
     }catch(e){
