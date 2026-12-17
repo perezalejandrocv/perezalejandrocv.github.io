@@ -1180,31 +1180,24 @@ form.addEventListener("submit", async (e) => {
 
     /* ENVÍO */
 
-    try{
+    
+try {
 
-        const response = await fetch("https://formsubmit.co/8f75a7c7a58d3a8b305f5f132f29c79e", {
-  method: "POST",
-  body: formData
-});
+    await fetch("https://formsubmit.co/8f75a7c7a58d3a8b305f5f132f29c79e", {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+    });
 
+    systemTransition("response.html");
 
-        if(!response.ok){
+} catch(e) {
 
-            throw new Error("Error en envío");
+    console.error("ERROR REAL:", e);
+    alert("SYSTEM ERROR");
 
-        }
+}
 
-
-        systemTransition("response.html");
-
-
-    }catch(e){
-
-        console.error(e);
-
-        alert("SYSTEM ERROR");
-
-    }
 
 });
 
