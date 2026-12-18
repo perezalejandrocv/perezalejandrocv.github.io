@@ -1056,7 +1056,7 @@ setTimeout(() => {
 typeSystemReady();
 
 
-/* envío */
+
 
 /* envío */
 
@@ -1184,10 +1184,14 @@ form.addEventListener("submit", async (e) => {
     );
 
 
-    /* ENVÍO */
+/* ENVÍO */
 
-    
+const submitButton = form.querySelector('button[type="submit"]');
+
 try {
+
+    submitButton.disabled = true;
+    submitButton.textContent = "ENVIANDO...";
 
     await fetch("https://formsubmit.co/8f75a7c7a58d3a8b305f5f132f29c79e", {
         method: "POST",
@@ -1200,7 +1204,11 @@ try {
 } catch(e) {
 
     console.error("ERROR REAL:", e);
-    alert("SYSTEM ERROR");
+
+    submitButton.disabled = false;
+    submitButton.textContent = "ENVIAR";
+
+    alert("ERROR DE CONEXIÓN. EL MENSAJE NO SE HA PODIDO ENVIAR.");
 
 }
 
