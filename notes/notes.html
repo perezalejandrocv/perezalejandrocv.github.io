@@ -1152,58 +1152,54 @@ form.addEventListener("submit", async (e) => {
         message;
 
 
+   
+/* DATOS PARA WEBFORMS */
 
-    /* DATOS PARA WEB3FORMS */
-
-    formData.append(
-        "access_key",
-        "1fbc1ffb-139d-4896-b5e9-27e6a5a90880"
-    );
-
-    formData.append(
-        "subject",
-        subject
-    );
-
-    formData.append(
-        "message",
-        formattedMessage
-    );
-
-
-    /* ENVÍO */
-
-    try {
-
-        const response = await fetch(
-    "https://api.web3forms.com/submit",
-    {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-        },
-        body: JSON.stringify(Object.fromEntries(formData))
-    }
+formData.append(
+    "_subject",
+    subject
 );
 
-        const result = await response.json();
+formData.append(
+    "message",
+    formattedMessage
+);
 
-        if (!response.ok || result.success !== true) {
-            throw new Error(
-                result.message || "Error en el envío"
-            );
+
+/* ENVÍO */
+
+try {
+
+    const response = await fetch(
+        "https://send.webforms.to/wft_ajmccby44nkrsk84h3pw",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(formData))
         }
+    );
 
-        systemTransition("response.html");
+    const result = await response.json();
 
-    } catch(e) {
-
-        console.error("ERROR REAL:", e);
-
-        alert("SYSTEM ERROR");
-
+    if (!response.ok || result.ok !== true) {
+        throw new Error(
+            result.message || "Error en el envío"
+        );
     }
+
+    systemTransition("response.html");
+
+} catch(e) {
+
+    console.error("ERROR REAL:", e);
+
+    alert("SYSTEM ERROR");
+
+}
+
 
 
 });
